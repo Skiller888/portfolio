@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Portfolio - Men haqimda</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+  /* Sahifa yuklanganda boshlang'ich holat */
+  body {
+    opacity: 0;
+    transform: translateY(12px);
+    transition: opacity 0.4s ease-out, transform 0.4s ease-out;
+  }
+
+  /* Animatsiya tugagach to'liq ko'rinadigan holat */
+  body.page-loaded {
+    opacity: 1;
+    transform: translateY(0);
+  }
+</style><style>
+  /* Sahifa yuklanganda boshlang'ich holat */
+  body {
+    opacity: 0;
+    transform: translateY(12px);
+    transition: opacity 0.4s ease-out, transform 0.4s ease-out;
+  }
+
+  /* Animatsiya tugagach to'liq ko'rinadigan holat */
+  body.page-loaded {
+    opacity: 1;
+    transform: translateY(0);
+  }
+</style>
+</head>
+<body class="bg-gray-900 text-gray-100 font-sans min-h-screen flex flex-col justify-between">
+
+  <!-- Navigation Bar -->
+  <header class="border-b border-gray-800 bg-gray-900/80 backdrop-blur sticky top-0 z-50">
+    <div class="max-w-5xl mx-auto px-6 py-4 flex justify-between items-center">
+      <a href="index.html" class="text-xl font-bold bg-gradient-to-r from-blue-400 to-emerald-400 bg-clip-text text-transparent">Portfolio.</a>
+      <nav class="space-x-6">
+        <a href="index.html" class="text-blue-400 font-medium hover:text-blue-300 transition">Men haqimda</a>
+        <a href="projects.html" class="text-gray-400 font-medium hover:text-white transition">Loyiha haqida</a>
+         <a href="loyiha.html" class="text-gray-400 font-medium hover:text-white transition">Loyiha</a>
+
+      </nav>
+    </div>
+  </header>
+
+  <!-- MAIN SECTION: MEN HAQIMDA -->
+  <main class="max-w-5xl mx-auto px-6 py-12 flex-grow flex flex-col justify-center">
+    
+    <!-- Hero Box -->
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-8 items-center bg-gray-800/50 p-8 rounded-2xl border border-gray-800 shadow-xl">
+      
+      <!-- User Photo / Avatar Placeholder -->
+     <!-- User Photo -->
+<div class="flex justify-center">
+  <div class="w-48 h-48 rounded-2xl bg-gradient-to-tr from-blue-500 to-emerald-500 p-1">
+    <!-- bg-gray-800 rasmingiz orqasini dark (to'q) rang qiladi -->
+    <div class="w-full h-full rounded-xl bg-gray-800 overflow-hidden">
+      <img src="images/mening suratim.png" alt="Mening rasimim" class="w-full h-full object-cover object-top">
+    </div>
+  </div>
+</div>
+
+      <!-- User Text Info -->
+      <div class="md:col-span-2 space-y-4 text-center md:text-left">
+        <span class="px-3 py-1 bg-blue-500/10 text-blue-400 rounded-full text-sm font-medium border border-blue-500/20">Frontend Developer</span>
+        <h1 class="text-3xl sm:text-4xl font-extrabold text-white">Salom, mening ismim Javoxir 👋</h1>
+        <p class="text-gray-400 leading-relaxed">
+          Zamonaviy va foydalanuvchilar uchun qulay bo'lgan veb-saytlar hamda interfeyslar yaratishga qiziqaman. HTML, CSS, JavaScript hamda Tailwind CSS vositalaridan foydalanib samarali loyihalar topshirish bo'yicha bilimlarga egaman.
+        </p>
+
+        <!-- Tech Stack Badges -->
+        <div class="pt-2">
+          <h3 class="text-xs font-semibold text-gray-500 uppercase tracking-wider mb-2">Texnologiyalar</h3>
+          <div class="flex flex-wrap gap-2 justify-center md:justify-start">
+            <span class="px-3 py-1 bg-gray-800 border border-gray-700 rounded-md text-xs font-medium text-gray-300">HTML5</span>
+            <span class="px-3 py-1 bg-gray-800 border border-gray-700 rounded-md text-xs font-medium text-gray-300">CSS3</span>
+            <span class="px-3 py-1 bg-gray-800 border border-gray-700 rounded-md text-xs font-medium text-gray-300">Tailwind CSS</span>
+            <span class="px-3 py-1 bg-gray-800 border border-gray-700 rounded-md text-xs font-medium text-gray-300">JavaScript</span>
+            <span class="px-3 py-1 bg-gray-800 border border-gray-700 rounded-md text-xs font-medium text-gray-300">VS Code</span>
+          </div>
+        </div>
+
+        <!-- Social Buttons -->
+        <div class="pt-4 flex gap-4 justify-center md:justify-start">
+          <a href="projects.html" class="px-5 py-2.5 bg-blue-600 hover:bg-blue-500 text-white font-medium rounded-lg transition shadow-lg shadow-blue-500/20">
+            Loyihalarni ko'rish
+          </a>
+          <a href="#" class="px-5 py-2.5 bg-gray-800 hover:bg-gray-700 text-gray-300 font-medium rounded-lg border border-gray-700 transition">
+            <i class="fa-brands fa-github mr-2"></i>GitHub
+          </a>
+        </div>
+      </div>
+
+    </div>
+
+  </main>
+
+  <!-- Footer -->
+  <footer class="border-t border-gray-800 py-6 text-center text-sm text-gray-500">
+    © 2026 Portfolio. Barcha huquqlar himoyalangan.
+  </footer>
+<script>
+  // Sahifa yuklangach animatsiyani ishga tushirish
+  document.addEventListener('DOMContentLoaded', () => {
+    document.body.classList.add('page-loaded');
+  });
+
+  // Havolalarga bosganda silliq yo'qolish (Fade out) effekti
+  document.querySelectorAll('a').forEach(link => {
+    // Faqat ichki HTML sahifa havolalariga amal qiladi
+    if (link.hostname === window.location.hostname && link.getAttribute('href').endsWith('.html')) {
+      link.addEventListener('click', (e) => {
+        e.preventDefault();
+        const target = link.getAttribute('href');
+        
+        document.body.classList.remove('page-loaded');
+        
+        setTimeout(() => {
+          window.location.href = target;
+        }, 300); // Animatsiya vaqti bilan mos keladi
+      });
+    }
+  });
+</script>
+</body>
+</html>
