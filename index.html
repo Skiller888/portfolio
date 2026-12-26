@@ -1,132 +1,408 @@
 <!DOCTYPE html>
-<html lang="uz">
+<html lang="uz" class="scroll-smooth">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Portfolio - Men haqimda</title>
-  <script src="https://cdn.tailwindcss.com"></script>
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-  <style>
-  /* Sahifa yuklanganda boshlang'ich holat */
-  body {
-    opacity: 0;
-    transform: translateY(12px);
-    transition: opacity 0.4s ease-out, transform 0.4s ease-out;
-  }
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portfolio | Front-end Dasturchi</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+      /* Yozuv tepasida aylanuvchi chiroyli halqa (Spinner) */
+.loader-spinner {
+    position: relative;
+    width: 64px;
+    height: 64px;
+    margin-bottom: 22px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
 
-  /* Animatsiya tugagach to'liq ko'rinadigan holat */
-  body.page-loaded {
-    opacity: 1;
-    transform: translateY(0);
-  }
-</style><style>
-  /* Sahifa yuklanganda boshlang'ich holat */
-  body {
-    opacity: 0;
-    transform: translateY(12px);
-    transition: opacity 0.4s ease-out, transform 0.4s ease-out;
-  }
+.loader-spinner::before,
+.loader-spinner::after {
+    content: "";
+    position: absolute;
+    border-radius: 50%;
+    border: 3px solid transparent;
+}
 
-  /* Animatsiya tugagach to'liq ko'rinadigan holat */
-  body.page-loaded {
-    opacity: 1;
-    transform: translateY(0);
-  }
-</style>
+/* Tashqi halqa - o'ngga aylanadi */
+.loader-spinner::before {
+    inset: 0;
+    border-top-color: #38bdf8;
+    border-right-color: #818cf8;
+    animation: spinRight 1.1s linear infinite;
+    box-shadow: 0 0 15px rgba(56, 189, 248, 0.35);
+}
+
+/* Ichki halqa - chapga aylanadi */
+.loader-spinner::after {
+    inset: 10px;
+    border-bottom-color: #38bdf8;
+    border-left-color: #c084fc;
+    animation: spinLeft 0.9s linear infinite;
+}
+
+@keyframes spinRight {
+    to { transform: rotate(360deg); }
+}
+
+@keyframes spinLeft {
+    to { transform: rotate(-360deg); }
+}
+      /* Kirish animatsiyasi (Preloader) */
+#preloader {
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+    background: #0b1120;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    transition: transform 0.9s cubic-bezier(0.77, 0, 0.175, 1), opacity 0.6s ease;
+}
+
+#preloader.hide {
+    transform: translateY(-100%);
+    opacity: 0;
+    pointer-events: none;
+}
+
+.loader-title {
+    font-size: 3rem;
+    font-weight: 800;
+    color: #fff;
+    letter-spacing: -1px;
+    opacity: 0;
+    transform: translateY(20px);
+    animation: fadeUp 0.8s ease forwards 0.2s;
+}
+
+.loader-subtitle {
+    color: #38bdf8;
+    font-size: 0.9rem;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    margin-top: 8px;
+    opacity: 0;
+    animation: fadeUp 0.8s ease forwards 0.5s;
+}
+
+.loader-bar-wrap {
+    width: 220px;
+    height: 4px;
+    background: rgba(148, 163, 184, 0.15);
+    border-radius: 99px;
+    margin-top: 28px;
+    overflow: hidden;
+}
+
+.loader-bar {
+    width: 0%;
+    height: 100%;
+    background: linear-gradient(90deg, #38bdf8, #818cf8);
+    border-radius: 99px;
+    box-shadow: 0 0 12px rgba(56, 189, 248, 0.6);
+    animation: loadProgress 1.8s cubic-bezier(0.22, 1, 0.36, 1) forwards 0.3s;
+}
+
+@keyframes fadeUp {
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes loadProgress {
+    to {
+        width: 100%;
+    }
+}
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background-color: #0b1120;
+            color: #e2e8f0;
+        }
+        .gradient-text {
+            background: linear-gradient(90deg, #38bdf8, #818cf8);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .glass-card {
+            background: rgba(30, 41, 59, 0.7);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(148, 163, 184, 0.12);
+        }
+        .glow {
+            position: absolute;
+            width: 450px;
+            height: 450px;
+            background: radial-gradient(circle, rgba(56, 189, 248, 0.15) 0%, rgba(11, 17, 32, 0) 70%);
+            pointer-events: none;
+            z-index: -1;
+        }
+    </style>
 </head>
-<body class="bg-gray-900 text-gray-100 font-sans min-h-screen flex flex-col justify-between">
-
-  <!-- Navigation Bar -->
-  <header class="border-b border-gray-800 bg-gray-900/80 backdrop-blur sticky top-0 z-50">
-    <div class="max-w-5xl mx-auto px-6 py-4 flex justify-between items-center">
-      <a href="index.html" class="text-xl font-bold bg-gradient-to-r from-blue-400 to-emerald-400 bg-clip-text text-transparent">Portfolio.</a>
-      <nav class="space-x-6">
-        <a href="index.html" class="text-blue-400 font-medium hover:text-blue-300 transition">Men haqimda</a>
-        <a href="projects.html" class="text-gray-400 font-medium hover:text-white transition">Loyiha haqida</a>
-         
-
-      </nav>
+<body class="relative overflow-x-hidden">
+  
+  <!-- Kirish animatsiyasi -->
+<div id="preloader">
+    <div class="loader-title">Portfolio<span class="text-sky-400">.</span></div>
+    <div class="loader-subtitle">Xush kelibsiz</div>
+    <div class="loader-bar-wrap">
+        <div class="loader-bar"></div>
     </div>
-  </header>
-
-  <!-- MAIN SECTION: MEN HAQIMDA -->
-  <main class="max-w-5xl mx-auto px-6 py-12 flex-grow flex flex-col justify-center">
-    
-    <!-- Hero Box -->
-    <div class="grid grid-cols-1 md:grid-cols-3 gap-8 items-center bg-gray-800/50 p-8 rounded-2xl border border-gray-800 shadow-xl">
-      
-      <!-- User Photo / Avatar Placeholder -->
-     <!-- User Photo -->
-<div class="flex justify-center">
-  <div class="w-48 h-48 rounded-2xl bg-gradient-to-tr from-blue-500 to-emerald-500 p-1">
-    <!-- bg-gray-800 rasmingiz orqasini dark (to'q) rang qiladi -->
-    <div class="w-full h-full rounded-xl bg-gray-800 overflow-hidden">
-      <img src="images/mening suratim.png" alt="Mening rasimim" class="w-full h-full object-cover object-top">
-    </div>
-  </div>
 </div>
 
-      <!-- User Text Info -->
-      <div class="md:col-span-2 space-y-4 text-center md:text-left">
-        <span class="px-3 py-1 bg-blue-500/10 text-blue-400 rounded-full text-sm font-medium border border-blue-500/20">Frontend Developer</span>
-        <h1 class="text-3xl sm:text-4xl font-extrabold text-white">Salom, mening ismim Javoxir 👋</h1>
-        <p class="text-gray-400 leading-relaxed">
-          Zamonaviy va foydalanuvchilar uchun qulay bo'lgan veb-saytlar hamda interfeyslar yaratishga qiziqaman. HTML, CSS, JavaScript hamda Tailwind CSS vositalaridan foydalanib samarali loyihalar topshirish bo'yicha bilimlarga egaman.
-        </p>
+    <!-- Orqa fondagi yengil nur effektlari -->
+    <div class="glow top-0 left-0"></div>
+    <div class="glow top-40 right-0" style="background: radial-gradient(circle, rgba(129, 140, 248, 0.12) 0%, rgba(11, 17, 32, 0) 70%);"></div>
 
-        <!-- Tech Stack Badges -->
-        <div class="pt-2">
-          <h3 class="text-xs font-semibold text-gray-500 uppercase tracking-wider mb-2">Texnologiyalar</h3>
-          <div class="flex flex-wrap gap-2 justify-center md:justify-start">
-            <span class="px-3 py-1 bg-gray-800 border border-gray-700 rounded-md text-xs font-medium text-gray-300">HTML5</span>
-            <span class="px-3 py-1 bg-gray-800 border border-gray-700 rounded-md text-xs font-medium text-gray-300">CSS3</span>
-            <span class="px-3 py-1 bg-gray-800 border border-gray-700 rounded-md text-xs font-medium text-gray-300">Tailwind CSS</span>
-            <span class="px-3 py-1 bg-gray-800 border border-gray-700 rounded-md text-xs font-medium text-gray-300">JavaScript</span>
-            <span class="px-3 py-1 bg-gray-800 border border-gray-700 rounded-md text-xs font-medium text-gray-300">VS Code</span>
-          </div>
+    <!-- Navbar -->
+    <header class="sticky top-0 z-50 border-b border-slate-800/80 bg-[#0b1120]/80 backdrop-blur-md">
+        <div class="max-w-6xl mx-auto px-6 h-16 flex items-center justify-between">
+            <a href="#" class="text-xl font-extrabold tracking-tight text-white">
+                Portfolio<span class="text-sky-400">.</span>
+            </a>
+            <nav class="hidden md:flex items-center gap-8 text-sm font-medium text-slate-300">
+                <a href="#men-haqimda" class="hover:text-sky-400 transition">Men haqimda</a>
+                <a href="#loyihalar" class="hover:text-sky-400 transition">Loyihalar</a>
+                <a href="#konikmalar" class="hover:text-sky-400 transition">Ko'nikmalar</a>
+            </nav>
+            <a href="#boglanish" class="px-5 py-2 rounded-full bg-sky-500 hover:bg-sky-400 text-slate-950 font-semibold text-sm transition shadow-lg shadow-sky-500/20">
+                Bog'lanish
+            </a>
+        </div>
+    </header>
+
+    <!-- Hero (Asosiy) bo'lim -->
+    <section class="max-w-6xl mx-auto px-6 pt-20 pb-24">
+        <div class="grid md:grid-cols-12 gap-12 items-center">
+            <!-- Chap tomon: Matnlar -->
+            <div class="md:col-span-7 space-y-6">
+                <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-sky-500/10 border border-sky-500/20 text-sky-400 text-xs font-medium">
+                    <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+                    Yangi loyihalar uchun ochiqman
+                </div>
+
+                <h1 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold text-white leading-tight">
+                    Salom, men <span class="gradient-text">Front-end</span> dasturchiman
+                </h1>
+
+                <p class="text-slate-400 text-base sm:text-lg leading-relaxed max-w-xl">
+                    HTML, CSS, Tailwind CSS va JavaScript yordamida tezkor, zamonaviy va foydalanuvchiga qulay veb-interfeyslar yarataman. Dizayn aniqligi va silliq animatsiyalarga alohida e'tibor beraman.
+                </p>
+
+                <div class="flex flex-wrap items-center gap-4 pt-2">
+                    <!-- Bu tugma bosilganda pastdagi #men-haqimda bo'limiga silliq tushadi -->
+                    <a href="#men-haqimda" class="px-6 py-3 rounded-xl bg-sky-500 hover:bg-sky-400 text-slate-950 font-semibold text-sm transition shadow-lg shadow-sky-500/25 flex items-center gap-2">
+                        Ko'proq ma'lumot
+                        <span>↓</span>
+                    </a>
+                    <a href="#loyihalar" class="px-6 py-3 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-700 text-white font-semibold text-sm transition">
+                        Loyihalarni ko'rish
+                    </a>
+                </div>
+            </div>
+
+            <!-- O'ng tomon: O'zingizning suratingiz va qisqa karta -->
+            <div class="md:col-span-5">
+                <div class="glass-card rounded-3xl p-6 shadow-2xl relative">
+                    <div class="flex flex-col items-center text-center">
+                        <!-- RASM QO'YISH JOYI -->
+                        <div class="w-36 h-36 sm:w-44 sm:h-44 rounded-full p-1 bg-gradient-to-tr from-sky-500 to-indigo-500 shadow-lg shadow-sky-500/20 mb-5">
+                            <img 
+                                src="images/" 
+                                alt="Mening suratim"
+                                onerror="this.src='//via.placeholder.com/300/1e293b/38bdf8?text=Rasm+qoying'"
+                                class="w-full h-full object-cover rounded-full border-4 border-[#0f172a]"
+                            >
+                        </div>
+
+                        <h2 class="text-xl font-bold text-white">Front-end Developer</h2>
+                        <p class="text-sm text-sky-400 font-medium mt-0.5">Toshkent, O'zbekiston</p>
+
+                        <div class="grid grid-cols-2 gap-3 w-full mt-6">
+                            <div class="bg-slate-900/70 border border-slate-800 rounded-2xl p-3">
+                                <div class="text-xl font-extrabold text-white">4+</div>
+                                <div class="text-xs text-slate-400">Tayyor loyihalar</div>
+                            </div>
+                            <div class="bg-slate-900/70 border border-slate-800 rounded-2xl p-3">
+                                <div class="text-xl font-extrabold text-sky-400">2026</div>
+                                <div class="text-xs text-slate-400">Faol yil</div>
+                            </div>
+                        </div>
+
+                        <p class="text-xs text-slate-400 mt-5 leading-relaxed">
+                            Portfolio sahifalari, mahsulot kataloglari va interaktiv veb-ilovalarni toza kod yordamida ishlab chiqaman.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Men haqimda (Ko'proq ma'lumot tugmasi shu yerga tushiradi) -->
+    <section id="men-haqimda" class="max-w-6xl mx-auto px-6 py-20 border-t border-slate-800/80">
+        <div class="max-w-3xl">
+            <span class="text-sky-400 text-xs font-semibold uppercase tracking-widest">Men haqimda</span>
+            <h2 class="text-3xl sm:text-4xl font-bold text-white mt-2">Batafsil ma'lumot</h2>
+            <p class="text-slate-400 mt-4 leading-relaxed">
+                Men veb-dasturlash sohasida amaliy loyihalar yaratish orqali tajriba oshirib borayapman. Asosiy maqsadim — nafaqat chiroyli ko'rinadigan, balki barcha qurilmalarda (kompyuter, planshet, telefon) tez va qulay ishlaydigan saytlar yaratish.
+            </p>
         </div>
 
-        <!-- Social Buttons -->
-        <div class="pt-4 flex gap-4 justify-center md:justify-start">
-          <a href="projects.html" class="px-5 py-2.5 bg-blue-600 hover:bg-blue-500 text-white font-medium rounded-lg transition shadow-lg shadow-blue-500/20">
-            Loyihalarni ko'rish
-          </a>
-          <a href="#" class="px-5 py-2.5 bg-gray-800 hover:bg-gray-700 text-gray-300 font-medium rounded-lg border border-gray-700 transition">
-            <i class="fa-brands fa-github mr-2"></i>GitHub
-          </a>
+        <div class="grid sm:grid-cols-3 gap-6 mt-10">
+            <div class="glass-card p-6 rounded-2xl">
+                <div class="text-2xl mb-3">🎨</div>
+                <h3 class="text-lg font-bold text-white">Zamonaviy Dizayn</h3>
+                <p class="text-sm text-slate-400 mt-2">Tailwind CSS yordamida toza, minimalistik va ko'zga yoqimli interfeyslar quraman.</p>
+            </div>
+            <div class="glass-card p-6 rounded-2xl">
+                <div class="text-2xl mb-3">⚡</div>
+                <h3 class="text-lg font-bold text-white">Tezkor va Interaktiv</h3>
+                <p class="text-sm text-slate-400 mt-2">JavaScript yordamida kalkulyatorlar, animatsiyalar va qulay tugmalar yarataman.</p>
+            </div>
+            <div class="glass-card p-6 rounded-2xl">
+                <div class="text-2xl mb-3">📱</div>
+                <h3 class="text-lg font-bold text-white">Moslashuvchan (Responsive)</h3>
+                <p class="text-sm text-slate-400 mt-2">Har bir sayt telefon, planshet va katta ekranli kompyuterlarda birdek chiroyli chiqadi.</p>
+            </div>
         </div>
-      </div>
+    </section>
 
-    </div>
+    <!-- Loyihalar bo'limi -->
+    <section id="loyihalar" class="max-w-6xl mx-auto px-6 py-20 border-t border-slate-800/80">
+        <div class="mb-10">
+            <span class="text-sky-400 text-xs font-semibold uppercase tracking-widest">Portfolio</span>
+            <h2 class="text-3xl sm:text-4xl font-bold text-white mt-2">Mening loyihalarim</h2>
+            <p class="text-slate-400 mt-2">Men ishlab chiqqan asosiy loyihalar va ularning qisqacha tavsifi</p>
+        </div>
 
-  </main>
+        <div class="grid md:grid-cols-2 gap-6">
+            <!-- Loyiha 1 -->
+            <div class="glass-card rounded-2xl overflow-hidden hover:border-sky-500/40 transition group">
+                <div class="h-44 bg-gradient-to-br from-slate-800 to-slate-900 flex items-center justify-center p-6 border-b border-slate-800">
+                    <div class="w-full max-w-xs h-28 rounded-xl bg-slate-950/70 border border-slate-700/80 p-3 flex flex-col justify-between group-hover:scale-105 transition">
+                        <div class="flex gap-1.5">
+                            <span class="w-2.5 h-2.5 rounded-full bg-rose-500"></span>
+                            <span class="w-2.5 h-2.5 rounded-full bg-amber-400"></span>
+                            <span class="w-2.5 h-2.5 rounded-full bg-emerald-400"></span>
+                        </div>
+                        <div class="grid grid-cols-2 gap-2">
+                            <div class="h-12 rounded bg-slate-800"></div>
+                            <div class="h-12 rounded bg-sky-500/20 border border-sky-500/30"></div>
+                        </div>
+                    </div>
+                </div>
+                <div class="p-6">
+                    <div class="text-xs font-semibold text-emerald-400 mb-1">Veb-ilova</div>
+                    <h3 class="text-xl font-bold text-white">AI & Robototexnika Veb-interfeysi</h3>
+                    <p class="text-sm text-slate-400 mt-2">Sun'iy intellekt va zamonaviy texnologiyalarga bag'ishlangan animatsiyali interfeys.</p>
+                    <div class="flex flex-wrap gap-2 mt-4">
+                        <span class="px-2.5 py-1 text-xs rounded-md bg-slate-800 text-slate-300">HTML5</span>
+                        <span class="px-2.5 py-1 text-xs rounded-md bg-slate-800 text-slate-300">Tailwind CSS</span>
+                        <span class="px-2.5 py-1 text-xs rounded-md bg-slate-800 text-slate-300">JavaScript</span>
+                    </div>
+                </div>
+            </div>
 
-  <!-- Footer -->
-  <footer class="border-t border-gray-800 py-6 text-center text-sm text-gray-500">
-    © 2026 Portfolio. Barcha huquqlar himoyalangan.
-  </footer>
+            <!-- Loyiha 2 -->
+            <div class="glass-card rounded-2xl overflow-hidden hover:border-sky-500/40 transition group">
+                <div class="h-44 bg-gradient-to-br from-orange-950/50 to-slate-900 flex flex-col items-center justify-center p-6 border-b border-slate-800 text-center">
+                    <span class="text-4xl mb-2 group-hover:scale-110 transition">🥐</span>
+                    <div class="text-sm font-bold text-white">30 ta mahsulotli katalog</div>
+                    <div class="text-xs text-slate-400">Responsive E-Commerce Grid</div>
+                </div>
+                <div class="p-6">
+                    <div class="text-xs font-semibold text-amber-400 mb-1">E-Commerce</div>
+                    <h3 class="text-xl font-bold text-white">Pishiriqlar va Nonvoyxona Sayti</h3>
+                    <p class="text-sm text-slate-400 mt-2">Tailwind CSS yordamida tayyorlangan zamonaviy mahsulot kartalari va qulay grid tizimi.</p>
+                    <div class="flex flex-wrap gap-2 mt-4">
+                        <span class="px-2.5 py-1 text-xs rounded-md bg-slate-800 text-slate-300">HTML5</span>
+                        <span class="px-2.5 py-1 text-xs rounded-md bg-slate-800 text-slate-300">Tailwind CSS</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Loyiha 3 -->
+            <div class="glass-card rounded-2xl overflow-hidden hover:border-sky-500/40 transition group">
+                <div class="h-44 bg-gradient-to-br from-amber-950/40 to-slate-900 flex flex-col items-center justify-center p-6 border-b border-slate-800 text-center">
+                    <span class="text-4xl mb-2 group-hover:scale-110 transition">🚕</span>
+                    <div class="text-sm font-bold text-white">Haydovchilar Katalogi</div>
+                    <div class="text-xs text-slate-400">Aloqa kartalari va manzillar</div>
+                </div>
+                <div class="p-6">
+                    <div class="text-xs font-semibold text-sky-400 mb-1">Veb-servis</div>
+                    <h3 class="text-xl font-bold text-white">Mahalliy Taksi Katalogi</h3>
+                    <p class="text-sm text-slate-400 mt-2">Har bir haydovchi uchun alohida surat, telefon raqami va manzil ko'rsatilgan qulay karta dizayni.</p>
+                    <div class="flex flex-wrap gap-2 mt-4">
+                        <span class="px-2.5 py-1 text-xs rounded-md bg-slate-800 text-slate-300">HTML5</span>
+                        <span class="px-2.5 py-1 text-xs rounded-md bg-slate-800 text-slate-300">CSS3</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Loyiha 4 -->
+            <div class="glass-card rounded-2xl overflow-hidden hover:border-sky-500/40 transition group">
+                <div class="h-44 bg-gradient-to-br from-emerald-950/40 to-slate-900 flex flex-col items-center justify-center p-6 border-b border-slate-800 text-center">
+                    <span class="text-4xl mb-2 group-hover:scale-110 transition">🧮</span>
+                    <div class="text-sm font-bold text-white">Interaktiv Kalkulyator</div>
+                    <div class="text-xs text-slate-400">To'liq ishlaydigan veb-ilova</div>
+                </div>
+                <div class="p-6">
+                    <div class="text-xs font-semibold text-emerald-400 mb-1">JavaScript</div>
+                    <h3 class="text-xl font-bold text-white">Interaktiv Veb-Kalkulyator</h3>
+                    <p class="text-sm text-slate-400 mt-2">Asosiy arifmetik amallarni tezkor va xatosiz bajaradigan zamonaviy veb-kalkulyator.</p>
+                    <div class="flex flex-wrap gap-2 mt-4">
+                        <span class="px-2.5 py-1 text-xs rounded-md bg-slate-800 text-slate-300">HTML5</span>
+                        <span class="px-2.5 py-1 text-xs rounded-md bg-slate-800 text-slate-300">CSS3</span>
+                        <span class="px-2.5 py-1 text-xs rounded-md bg-slate-800 text-slate-300">JavaScript</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Ko'nikmalar bo'limi -->
+    <section id="konikmalar" class="max-w-6xl mx-auto px-6 py-20 border-t border-slate-800/80">
+        <div class="mb-8">
+            <span class="text-sky-400 text-xs font-semibold uppercase tracking-widest">Texnologiyalar</span>
+            <h2 class="text-3xl font-bold text-white mt-2">Ko'nikmalarim</h2>
+        </div>
+        <div class="flex flex-wrap gap-3">
+            <span class="px-5 py-2.5 rounded-xl glass-card text-white font-medium text-sm">HTML5</span>
+            <span class="px-5 py-2.5 rounded-xl glass-card text-white font-medium text-sm">CSS3</span>
+            <span class="px-5 py-2.5 rounded-xl glass-card text-sky-400 font-medium text-sm">Tailwind CSS</span>
+            <span class="px-5 py-2.5 rounded-xl glass-card text-amber-400 font-medium text-sm">JavaScript</span>
+            <span class="px-5 py-2.5 rounded-xl glass-card text-white font-medium text-sm">Git & GitHub Pages</span>
+            <span class="px-5 py-2.5 rounded-xl glass-card text-white font-medium text-sm">VS Code</span>
+        </div>
+    </section>
+
+    <!-- Bog'lanish (Footer) -->
+    <footer id="boglanish" class="border-t border-slate-800/80 bg-slate-950/60 mt-10">
+        <div class="max-w-6xl mx-auto px-6 py-12 flex flex-col sm:flex-row items-center justify-between gap-4">
+            <div>
+                <div class="text-lg font-bold text-white">Portfolio<span class="text-sky-400">.</span></div>
+                <p class="text-xs text-slate-400 mt-1">© 2026. Barcha huquqlar himoyalangan.</p>
+            </div>
+            <div class="flex items-center gap-4 text-sm">
+                <a href="https://github.com" target="_blank" class="text-slate-400 hover:text-white transition">GitHub</a>
+                <a href="https://t.me" target="_blank" class="text-slate-400 hover:text-sky-400 transition">Telegram</a>
+            </div>
+        </div>
+    </footer>
 <script>
-  // Sahifa yuklangach animatsiyani ishga tushirish
-  document.addEventListener('DOMContentLoaded', () => {
-    document.body.classList.add('page-loaded');
-  });
-
-  // Havolalarga bosganda silliq yo'qolish (Fade out) effekti
-  document.querySelectorAll('a').forEach(link => {
-    // Faqat ichki HTML sahifa havolalariga amal qiladi
-    if (link.hostname === window.location.hostname && link.getAttribute('href').endsWith('.html')) {
-      link.addEventListener('click', (e) => {
-        e.preventDefault();
-        const target = link.getAttribute('href');
-        
-        document.body.classList.remove('page-loaded');
-        
+    window.addEventListener("load", () => {
+        const preloader = document.getElementById("preloader");
+        // Animatsiya chiroyli ko'rinishi uchun 2.2 soniya turadi va keyin tepaga ko'tarilib ochiladi
         setTimeout(() => {
-          window.location.href = target;
-        }, 300); // Animatsiya vaqti bilan mos keladi
-      });
-    }
-  });
+            preloader.classList.add("hide");
+        }, 2200);
+    });
 </script>
 </body>
 </html>
